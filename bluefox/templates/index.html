@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agri-Robot Control</title>
+    <style>
+        body { text-align: center; background: #1a1a1a; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .container { max-width: 500px; margin: auto; padding: 10px; }
+        img { width: 100%; border: 4px solid #00e676; border-radius: 15px; box-shadow: 0 0 20px rgba(0,230,118,0.3); }
+        button { width: 90px; height: 60px; margin: 5px; font-size: 18px; border-radius: 12px; border: none; cursor: pointer; color: white; font-weight: bold; transition: 0.3s; }
+        .scan { background: #E91E63; width: 240px; font-size: 20px; margin: 15px 0; box-shadow: 0 4px 10px rgba(233,30,99,0.4); }
+        .pump-on { background: #00bcd4; width: 115px; }
+        .pump-off { background: #ff5722; width: 115px; }
+        .go { background: #4CAF50; } .stop { background: #f44336; } .turn { background: #FF9800; }
+        #result-box { display:none; margin: 20px auto; padding: 20px; border: 2px solid #555; border-radius: 15px; background: #2d2d2d; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .label { color: #aaa; font-size: 14px; display: block; margin-top: 10px; }
+        #d-name { font-size: 24px; font-weight: bold; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="color:#00e676;">GAU Smart Agri-Robot 🧬</h2>
+        
+        <img src="/video_feed" id="video"> <br>
+        
+        <button class="scan" onclick="scanDisease()">🔍 রোগ শনাক্ত করুন</button> <br>
+        
+        <div style="margin-bottom: 20px;">
+            <button class="pump-on" onclick="send('P')">🚿 পাম্প অন</button>
+            <button class="pump-off" onclick="send('p')">🚫 পাম্প অফ</button>
+        </div>
+
+        <div id="result-box">
+            <span class="label">সনাক্তকৃত ফলাফল:</span>
+            <div id="d-name">অপেক্ষা করুন...</div>
+            <div style="color:#00e676; font-size: 18px; margin: 10px 0;">সঠিকতা: <span id="d-acc">0</span>%</div>
+            <a id="d-link" style="display:inline-block; background:#673AB7; color:white; padding:12px 25px; text-decoration:none; border-radius:8px; font-weight:bold;" href="#">বিস্তারিত ও সমাধান 🔗</a>
+        </div>
+        
+        <div class="controls">
+            <button class="go" onclick="send('w')">▲</button><br>
+            <button class="turn" onclick="send('a')">◀</button>
+            <button class="stop" onclick="send('x')">STOP</button>
+            <button class="turn" onclick="send('d')">▶</button><br>
+            <button class="go" onclick="send('s')">▼</button>
+        </div>
+    </div>
+
+    <script>
+        function send(c){ fetch('/command?cmd='+c); }
+        
+        function scanDisease() {
+            var box = document.getElementById('result-box');
+            box.style.display = 'block';
+            document.getElementById('d-name').innerText = "বিশ্লেষণ করা হচ্ছে...";
+            document.getElementById('d-name').style.color = "white";
+            
+            fetch('/predict')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('d-name').innerText = data.name;
+                document.getElementById('d-acc').innerText = data.accuracy;
+                document.getElementById('d-link').href = "/" + data.link;
+                
+                if(data.is_diseased) {
+                    document.getElementById('d-name').style.color = "#ff5252";
+                    setTimeout(() => {
+                        if(confirm("⚠️ রোগ শনাক্ত হয়েছে! আপনি কি এখনই ওষুধ স্প্রে করতে চান?")) {
+                            send('P');
+                            alert("🚀 রোবট ওষুধ স্প্রে করা শুরু করেছে।");
+                        }
+                    }, 500);
+                } else {
+                    document.getElementById('d-name').style.color = "#00e676";
+                }
+            })
+            .catch(err => {
+                document.getElementById('d-name').innerText = "ত্রুটি! পুনরায় চেষ্টা করুন।";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Agri-Bot Control Dashboard — Smart Agricultural Robot Control Interface by Team Bootstrap, UIU">
+    <title>🚜 Agri-Bot Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚜</text></svg>">
+</head>
+<body>
+
+    <!-- ═══ Top Bar ═══ -->
+    <header class="topbar" id="topbar">
+        <div class="topbar__brand">
+            <span class="topbar__icon">🚜</span>
+            <h1 class="topbar__title">Agri-Bot</h1>
+            <span class="topbar__badge">UIU</span>
+        </div>
+        <div class="topbar__status">
+            <div class="topbar__indicator" id="conn-indicator">
+                <span class="indicator__dot" id="conn-dot"></span>
+                <span class="indicator__text" id="conn-text">Disconnected</span>
+            </div>
+            <button class="topbar__btn" id="settings-btn" title="Settings" aria-label="Open settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ Main Dashboard ═══ -->
+    <main class="dashboard">
+
+        <!-- Camera Viewport -->
+        <section class="card camera-card" id="camera-section">
+            <div class="camera-viewport" id="camera-viewport">
+                <img class="camera-feed" id="camera-feed" alt="Live Camera Feed">
+                <div class="camera-overlay">
+                    <div class="camera-overlay__top">
+                        <span class="camera-badge" id="camera-badge">● LIVE</span>
+                    </div>
+                    <div class="camera-overlay__bottom">
+                        <button class="camera-btn" id="snapshot-btn" title="Take Snapshot" aria-label="Take snapshot">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </button>
+                        <button class="camera-btn" id="fullscreen-btn" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 3 21 3 21 9"/>
+                                <polyline points="9 21 3 21 3 15"/>
+                                <line x1="21" y1="3" x2="14" y2="10"/>
+                                <line x1="3" y1="21" x2="10" y2="14"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="camera-loading" id="camera-loading">
+                    <div class="loading-pulse"></div>
+                    <span>Connecting to camera...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Grid: Movement + Arm -->
+        <div class="controls-grid">
+
+            <!-- Movement Panel -->
+            <section class="card" id="movement-panel">
+                <div class="card__header">
+                    <h2 class="card__title">🚗 Movement</h2>
+                </div>
+                <div class="mode-toggle">
+                    <button class="mode-btn active" id="mode-manual" data-cmd="M">Manual</button>
+                    <button class="mode-btn" id="mode-auto" data-cmd="U">Auto</button>
+                </div>
+                <div class="dpad">
+                    <button class="dpad__btn dpad__up" data-cmd="w" aria-label="Forward">▲</button>
+                    <button class="dpad__btn dpad__left" data-cmd="a" aria-label="Turn Left">◀</button>
+                    <button class="dpad__btn dpad__stop" data-cmd="x" aria-label="Stop">■</button>
+                    <button class="dpad__btn dpad__right" data-cmd="d" aria-label="Turn Right">▶</button>
+                    <button class="dpad__btn dpad__down" data-cmd="s" aria-label="Backward">▼</button>
+                </div>
+            </section>
+
+            <!-- Arm Panel -->
+            <section class="card" id="arm-panel">
+                <div class="card__header">
+                    <h2 class="card__title">🦾 Arm Control</h2>
+                </div>
+                <div class="slider-group">
+                    <div class="slider-row">
+                        <label class="slider-label" for="Gripper">Grip</label>
+                        <input class="slider" type="range" id="Gripper" min="0" max="130" value="130">
+                        <span class="slider-val" id="v_Gripper">130</span>
+                    </div>
+                    <div class="slider-row">
+                        <label class="slider-label" for="Elbow">Elbow</label>
+                        <input class="slider" type="range" id="Elbow" min="0" max="180" value="90">
+                        <span class="slider-val" id="v_Elbow">90</span>
+                    </div>
+                    <div class="slider-row">
+                        <label class="slider-label" for="Shoulder">Shldr</label>
+                        <input class="slider" type="range" id="Shoulder" min="0" max="180" value="90">
+                        <span class="slider-val" id="v_Shoulder">90</span>
+                    </div>
+                    <div class="slider-row">
+                        <label class="slider-label" for="Base">Base</label>
+                        <input class="slider" type="range" id="Base" min="0" max="180" value="90">
+                        <span class="slider-val" id="v_Base">90</span>
+                    </div>
+                </div>
+                <button class="action-btn home-btn" id="home-btn">🏠 Reset Arm</button>
+                <div class="rec-panel">
+                    <button class="rec-panel__btn rec-panel__rec" id="rec-btn">● REC</button>
+                    <button class="rec-panel__btn rec-panel__play" id="play-once-btn">▶ 1x</button>
+                    <button class="rec-panel__btn rec-panel__loop" id="play-loop-btn">↻ Loop</button>
+                    <button class="rec-panel__btn rec-panel__stop" id="stop-play-btn">■ Stop</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Smart Features -->
+        <section class="card" id="features-panel">
+            <div class="card__header">
+                <h2 class="card__title">🌱 Smart Features</h2>
+            </div>
+            <div class="features-grid">
+                <button class="feature-btn feature-btn--scan" id="scan-btn">
+                    <span class="feature-btn__icon">📸</span>
+                    <span class="feature-btn__label">AI Scan</span>
+                </button>
+                <button class="feature-btn feature-btn--soil" id="soil-btn">
+                    <span class="feature-btn__icon">🔍</span>
+                    <span class="feature-btn__label">Soil Check</span>
+                </button>
+                <button class="feature-btn feature-btn--pump-on" id="pump-on-btn">
+                    <span class="feature-btn__icon">💧</span>
+                    <span class="feature-btn__label">Pump ON</span>
+                </button>
+                <button class="feature-btn feature-btn--pump-off" id="pump-off-btn">
+                    <span class="feature-btn__icon">🚫</span>
+                    <span class="feature-btn__label">Pump OFF</span>
+                </button>
+                <button class="feature-btn feature-btn--harvest-red" id="harvest-red-btn">
+                    <span class="feature-btn__icon">🔴</span>
+                    <span class="feature-btn__label">Harvest Red</span>
+                </button>
+                <button class="feature-btn feature-btn--harvest-green" id="harvest-green-btn">
+                    <span class="feature-btn__icon">🟢</span>
+                    <span class="feature-btn__label">Harvest Green</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- E-STOP -->
+        <section class="estop-section" id="estop-section">
+            <button class="estop-btn" id="estop-btn" aria-label="Emergency Stop">
+                <span class="estop-btn__icon">🛑</span>
+                <span class="estop-btn__text">EMERGENCY STOP</span>
+            </button>
+        </section>
+
+        <!-- Status Log -->
+        <section class="card" id="log-section">
+            <div class="card__header">
+                <h2 class="card__title">📋 Status Log</h2>
+                <button class="card__action" id="clear-log-btn" title="Clear log">Clear</button>
+            </div>
+            <div class="status-log" id="status-log">
+                <div class="log-entry log-entry--info">
+                    <span class="log-entry__time">--:--:--</span>
+                    <span class="log-entry__msg">Waiting for connection...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Team Bootstrap Agri-Bot &bull; United International University (UIU)</p>
+        </footer>
+    </main>
+
+    <!-- ═══ AI Scan Result Modal ═══ -->
+    <div class="modal-overlay hidden" id="scan-modal">
+        <div class="modal">
+            <button class="modal__close" id="close-scan-btn" aria-label="Close">✕</button>
+            <div class="scan-loading" id="scan-loading">
+                <div class="spinner"></div>
+                <p>Analyzing leaf...</p>
+            </div>
+            <div class="scan-result hidden" id="scan-result">
+                <h3 class="scan-result__name" id="disease-name">...</h3>
+                <div class="accuracy-meter">
+                    <div class="accuracy-meter__track">
+                        <div class="accuracy-meter__fill" id="accuracy-fill"></div>
+                    </div>
+                    <span class="accuracy-meter__text">Accuracy: <strong id="accuracy-val">0</strong>%</span>
+                </div>
+                <div class="scan-result__details">
+                    <div class="detail-item">
+                        <span class="detail-item__label">⚠️ Cause</span>
+                        <p class="detail-item__text" id="disease-cause">...</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-item__label">💊 Solution</span>
+                        <p class="detail-item__text" id="disease-sol">...</p>
+                    </div>
+                </div>
+                <a class="scan-result__link" id="disease-link" href="#" target="_blank">View Full Details 🔗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Settings Modal ═══ -->
+    <div class="modal-overlay hidden" id="settings-modal">
+        <div class="modal modal--settings">
+            <button class="modal__close" id="close-settings-btn" aria-label="Close">✕</button>
+            <h3 class="modal__title">⚙️ Connection Settings</h3>
+            <div class="settings-form">
+                <div class="form-group">
+                    <label class="form-label" for="pi-url">Raspberry Pi URL</label>
+                    <input class="form-input" type="text" id="pi-url" placeholder="http://192.168.x.x:5000">
+                    <span class="form-hint">Leave empty to use current page origin</span>
+                </div>
+                <div class="settings-actions">
+                    <button class="action-btn settings-save" id="save-settings-btn">Save &amp; Reconnect</button>
+                    <button class="action-btn settings-reset" id="reset-settings-btn">Reset Default</button>
+                </div>
+            </div>
+            <div class="settings-info">
+                <h4>System Status</h4>
+                <div class="status-grid" id="system-status">
+                    <div class="status-item">
+                        <span class="status-item__dot" id="arduino-status-dot"></span>
+                        <span>Arduino</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-item__dot" id="camera-status-dot"></span>
+                        <span>Camera</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-item__dot" id="model-status-dot"></span>
+                        <span>AI Model</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ Toast Container ═══ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══ Scripts ═══ -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        /* Fallback: if served without Flask-SocketIO's auto-serve, load CDN */
+        if (typeof io === 'undefined') {
+            var s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js';
+            s.onload = function() { document.dispatchEvent(new Event('socketio-ready')); };
+            document.head.appendChild(s);
+        }
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/controls.js"></script>
+</body>
+</html>

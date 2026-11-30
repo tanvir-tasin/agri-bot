@@ -1,0 +1,13 @@
+**/robot_env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+bluefox/.cache/
+bluefox/.local/
+bluefox/.config/
+bluefox/.ssh/
+bluefox/.bash_history
+bluefox/.sudo_as_admin_successful
+.env
+*.log
